@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GesellAC // ARCHIVE 00:11.4</title>
+  <!--
+    ============================================================
+    GESELLAC_ARCHIVE_DUMP // SEASON_0_BACKUP
+    status: tray_closed | player: MothInTheDiscTray | ping: 0ms
+    ============================================================
+  -->
+  <style>
+    :root {
+      --bg: #07080a;
+      --panel: #0d0f13;
+      --text: #c8d0d8;
+      --muted: #626b75;
+      --aqua: #4dd0e1;
+      --red: #d94141;
+      --green: #69d18b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Consolas", "Courier New", monospace;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      position: relative;
+      overflow-x: hidden;
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.02) 0px,
+        rgba(255, 255, 255, 0.02) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+    }
+    .terminal {
+      width: 100%;
+      max-width: 820px;
+      background: var(--panel);
+      border: 1px solid #1e232b;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.75);
+      padding: 22px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #1e232b;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      font-size: 13px;
+    }
+    .badge { color: var(--aqua); font-weight: bold; }
+    .err { color: var(--red); }
+    .ok { color: var(--green); }
+    .muted { color: var(--muted); }
+    #output {
+      height: 420px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      line-height: 1.55;
+      font-size: 14px;
+      padding-right: 6px;
+    }
+    .input-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+      border-top: 1px solid #1e232b;
+      padding-top: 12px;
+      align-items: center;
+    }
+    .prompt { color: var(--aqua); font-weight: bold; }
+    #cmd {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+    }
+    a { color: var(--aqua); text-decoration: underline; }
+    .flicker { animation: flicker 4.5s infinite; }
+    @keyframes flicker {
+      0%, 96%, 100% { opacity: 1; }
+      97% { opacity: 0.35; }
+      98% { opacity: 0.9; }
+      99% { opacity: 0.2; }
+    }
+  </style>
+</head>
+<body>
+  <div class="terminal">
+    <div class="header">
+      <div><span class="badge">GesellAC</span> <span class="muted">&raquo;</span> SEASON_0_ARCHIVE // <span class="err flicker">00:11.4</span></div>
+      <div class="muted">STATUS: <span class="err">1 SESSION STILL OPEN</span></div>
+    </div>
+    <div id="output"></div>
+    <div class="input-row">
+      <span class="prompt">archive@gesellschaft:~$</span>
+      <input id="cmd" type="text" autocomplete="off" autofocus placeholder="type 'help' or 'unlock <key>'" />
+    </div>
+  </div>
+
+  <script>
+    const out = document.getElementById('output');
+    const cmd = document.getElementById('cmd');
+    const unlocked = new Set();
+
+    const FILES = {
+      'DISC': {
+        name: 'chat_log_final.txt',
+        content: [
+          '--- [SEASON 0 // FINAL BACKUP // 00:11.4] ---',
+          '[23:54:12] <kuro_v2> yo im hopping off for tonight, ggs',
+          '[23:54:29] <MothInTheDiscTray> wait already? we didnt finish the wall',
+          '[23:54:41] <kuro_v2> season 1 is soon anyway bro go sleep',
+          '[23:59:48] <MothInTheDiscTray> wait are we resetting tonight??',
+          '[23:59:51] <MothInTheDiscTray> hello?',
+          '[23:59:55] <MothInTheDiscTray> im still in a fight hold on',
+          '[00:00:02] MothInTheDiscTray has reached the goal [Postmortal]',
+          '[00:00:11] GesellAC >> MothInTheDiscTray failed Simulation* (xNaN) [0ms] [client=???]',
+          '[00:00:11] [SERVER] Archiving world to backup disc...',
+          '',
+          'ATTACHED FRAME: <a href="evidence/frame_00114.png" download>evidence/frame_00114.png</a>'
+        ].join('\n')
+      },
+      '72000': {
+        name: 'team_roster.txt',
+        content: [
+          '--- [TEAM ROSTER // ARCHIVE SNAPSHOT] ---',
+          'PLAYER               | ROLE / NOTE                       | LAST SEEN',
+          '---------------------------------------------------------------------------',
+          'kuro_v2              | base builder, always left doors   | SEASON 0 WIPE',
+          '                     | open, went to sleep at 11pm       |',
+          'zenith_pvp           | pot brewer, swore speed 1 was     | SEASON 0 WIPE',
+          '                     | better than sprint jumping        |',
+          'rev_09               | mined 1x2 tunnels for 4 hours     | UNKNOWN (Y=-42?)',
+          '                     | straight while muted in vc        |',
+          'Boleng               | #1 opp — only guy who could keep  | SEASON 0 WIPE',
+          '                     | up in 1s, still owes me a runback |',
+          'MothInTheDiscTray    | CONNECTED [0ms] // still in match | 00:11.4',
+          '',
+          'AUDIO FRAGMENT RECOVERED: <a href="evidence/static_00114.wav" download>evidence/static_00114.wav</a>'
+        ].join('\n')
+      },
+      'BOLENG': {
+        name: 'sparring_log_04.txt',
+        content: [
+          '--- [PRACTICE ARENA // 02:14 AM // ARCHIVED] ---',
+          '[02:13:41] <Boleng> bro how did u water out of that already',
+          '[02:13:46] <MothInTheDiscTray> im not lt5 bro come on',
+          '[02:13:52] <Boleng> ur actually carried by cobwebs run it back',
+          '[02:13:58] <MothInTheDiscTray> u literally tried to mace me twice',
+          '[02:14:04] <Boleng> LMAO 3-2 im up, gn bro',
+          '[02:14:11] <MothInTheDiscTray> nah dont log off ur up by 1',
+          '[02:14:14] Boleng left the game',
+          '',
+          '<span class="muted">// note: MothInTheDiscTray is still waiting for the runback.</span>'
+        ].join('\n')
+      },
+      'QUIETROOM': {
+        name: 'personal_note.txt',
+        content: [
+          '--- [UNSENT DRAFT // MOTHINTHEDISCTRAY] ---',
+          'it was loud in the house again tonight.',
+          'i put my headset on even when nobody is in vc just so it feels quieter.',
+          'kuro and zenith dont really know, they just think i grind too much.',
+          'boleng always asks why im still on at 3am and i just say im practicing mace.',
+          'i dont care about the rank that much. i just didnt want to log off',
+          'and sit in the dark again.',
+          'when the server wiped everyone moved on. nobody pinged me.',
+          'so i kept the chunk loaded.'
+        ].join('\n')
+      },
+      'SAVEDME': {
+        name: 'side_b.txt',
+        content: [
+          '--- [SIDE B] ---',
+          'this server saved me. thats why i couldnt leave it.',
+          '',
+          'three nights without closing your eyes.',
+          'dont hide under a roof when the sky breaks.',
+          'wait for the flash.',
+          '',
+          'finish the match.'
+        ].join('\n')
+      }
+    };
+
+    function print(html) {
+      const div = document.createElement('div');
+      div.innerHTML = html;
+      out.appendChild(div);
+      out.scrollTop = out.scrollHeight;
+    }
+
+    print('<span class="muted">GesellAC Archive Shell v0.11.4 — Read-Only Recovery Mode</span>');
+    print('<span class="err">WARNING:</span> 1 orphaned playerdata record still mounted (<span class="ok">MothInTheDiscTray</span>).');
+    print('Type <span class="badge">help</span> to list commands.\n');
+
+    cmd.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter') return;
+      const raw = cmd.value.trim();
+      cmd.value = '';
+      if (!raw) return;
+      print(`<span class="muted">archive@gesellschaft:~$</span> ${raw.replace(/</g, '&lt;')}`);
+      const parts = raw.split(/\s+/);
+      const verb = parts[0].toLowerCase();
+      const arg = (parts[1] || '').toUpperCase();
+
+      if (verb === 'help') {
+        print('Commands: <span class="badge">ls</span>, <span class="badge">status</span>, <span class="badge">unlock &lt;KEY&gt;</span>, <span class="badge">clear</span>');
+      } else if (verb === 'clear') {
+        out.innerHTML = '';
+      } else if (verb === 'status') {
+        print('World: <span class="err">DELETED</span> | Disc: <span class="err">SCRATCHED @ 00:11.4</span> | Active: <span class="ok">MothInTheDiscTray (0ms)</span>');
+      } else if (verb === 'ls') {
+        for (const [k, f] of Object.entries(FILES)) {
+          const state = unlocked.has(k) ? '<span class="ok">[UNLOCKED]</span>' : '<span class="err">[LOCKED]</span>';
+          print(`  ${state} ${f.name}`);
+        }
+      } else if (verb === 'unlock') {
+        if (!arg) {
+          print('<span class="err">Usage:</span> unlock &lt;KEY&gt;');
+        } else if (FILES[arg]) {
+          unlocked.add(arg);
+          print(`<span class="ok">UNLOCKED ${FILES[arg].name}:</span>\n${FILES[arg].content}\n`);
+        } else {
+          print(`<span class="err">ACCESS DENIED:</span> invalid key '${arg}'.`);
+        }
+      } else {
+        print(`<span class="err">Unknown command:</span> ${verb}. Type 'help'.`);
+      }
+    });
+  </script>
+</body>
+</html>
